@@ -53,7 +53,7 @@ if($(".ig"))$(".ig").innerHTML=[0,1,2,"dainty, but make it sparkle",3,4,5,"stack
 $$(".ig a").forEach(a=>ext(a,INSTAGRAM));
 let lenis;
 if(window.Lenis&&!calm){lenis=new Lenis({anchors:true});const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}
-const open=d=>{d.showModal();document.documentElement.classList.add("lock");lenis&&lenis.stop();$(".wa").hidden=true};
+const open=d=>{d.showModal();setTimeout(()=>window.fx&&fx(d),0);document.documentElement.classList.add("lock");lenis&&lenis.stop();$(".wa").hidden=true};
 $$("dialog").forEach(d=>{d.addEventListener("close",()=>{document.documentElement.classList.remove("lock");lenis&&lenis.start();$(".wa").hidden=false});d.addEventListener("click",e=>{if(e.target===d||e.target.closest(".x,#sheet a"))d.close()})});
 $("#mb").onclick=()=>open($("#sheet"));
 function quick(p){const q=$("#qv .q");q.innerHTML=`<div class="g"><img src="${p.images[0]}" alt="${p.name}"><div class="th">${p.images.map((s,i)=>`<button data-t="${i}" aria-pressed="${!i}" aria-label="Image ${i+1}"><img src="${s}" alt=""></button>`).join("")}</div></div><div><p style="margin-top:40px">${p.cat}, ${p.id}</p><h2 style="font-size:44px">${p.name}</h2><h3>₹${p.price} <small>demo price</small></h3><p style="margin-top:14px">${p.desc} Fashion jewellery, not real gold or silver.</p><div class="v">${p.variants.map((v,i)=>`<button data-v="${v}" aria-pressed="${!i}">${v}</button>`).join("")}</div><a class="cta"><i class="fi fi-brands-whatsapp"></i> Enquire on WhatsApp</a></div>`;
@@ -79,7 +79,7 @@ li.src="https://aspire-demo-2.myshopify.com/cdn/shop/files/Rectangle_45572_1.jpg
 let n=0;if($("#pre")){const t=setInterval(()=>{n+=10;$("#pc").textContent=n+"%";if(n>=100){clearInterval(t);$("#pre").classList.add("go");setTimeout(()=>$("#pre").remove(),850)}},calm?10:100)}
 /* GSAP: page works without it */
 if(window.gsap&&window.ScrollTrigger&&!calm){gsap.registerPlugin(ScrollTrigger);lenis&&lenis.on("scroll",ScrollTrigger.update);
-gsap.utils.toArray("main h2,.story .a,.story .b,footer>*").forEach(e=>gsap.from(e,{opacity:0,y:36,duration:1,ease:"power3.out",scrollTrigger:{trigger:e,start:"top 92%"}}));
+gsap.utils.toArray("footer>img,footer nav").forEach(e=>gsap.from(e,{opacity:0,y:36,duration:1,ease:"power3.out",scrollTrigger:{trigger:e,start:"top 92%"}}));
 gsap.utils.toArray("[data-px],.hi img").forEach(e=>gsap.fromTo(e,{yPercent:-5,scale:1.12},{yPercent:5,scale:1.12,ease:"none",scrollTrigger:{trigger:e.parentNode,scrub:true}}));
 $(".track")&&gsap.matchMedia().add("(min-width:801px)",()=>{const tr=$(".track"),d=()=>tr.scrollWidth-innerWidth;gsap.to(tr,{x:()=>-d(),ease:"none",scrollTrigger:{trigger:".hs",start:"top top",end:()=>"+="+d(),pin:true,scrub:true,invalidateOnRefresh:true}})});
 addEventListener("load",()=>{ScrollTrigger.sort();ScrollTrigger.refresh()})}
@@ -114,3 +114,16 @@ if(location.hash==="#search")openFind();
 const seat=()=>{const x=$("#sheet .x"),img=$("#sheet .st img"),b=$("#mb").getBoundingClientRect(),s=slot.getBoundingClientRect();Object.assign(x.style,{position:"fixed",left:b.left+"px",top:b.top+"px"});Object.assign(img.style,{position:"fixed",left:s.left+"px",top:s.top+"px",width:s.width+"px"})};
 $("#mb").onclick=()=>{open($("#sheet"));seat()};
 addEventListener("resize",()=>$("#sheet").open&&seat());
+
+/* buttons: label rolls over and a sparkle spins in */
+window.fx=root=>$$(".btn,.u,.cta,#fb,.fp .pill,.icons .all",root||document).forEach(b=>{if(b.querySelector(".rl"))return;const r=document.createElement("span"),t=document.createElement("span");r.className="rl";t.append(...b.childNodes);r.append(t);b.append(r);b.classList.add("fx")});
+fx();
+/* text: headings type in, supporting copy fades up when it enters the screen */
+if(!calm&&"IntersectionObserver" in window){
+const type=el=>{let n=0;el.setAttribute("aria-label",el.innerText||el.textContent);
+const walk=node=>[...node.childNodes].forEach(k=>{if(k.nodeType===1){k.tagName!=="BR"&&walk(k);return}if(k.nodeType!==3||!k.textContent.trim())return;const f=document.createDocumentFragment();k.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.append(w);return}const s=document.createElement("span");s.className="wd";s.setAttribute("aria-hidden","true");[...w].forEach(ch=>{const i=document.createElement("i");i.textContent=ch;i.style.transitionDelay=(n++*38)+"ms";s.append(i)});f.append(s)});k.replaceWith(f)});
+walk(el);el.classList.add("tw")};
+const heads=$$("main h2,.sh h1,footer h2"),copy=$$("main section p,.hc h1,.duo h3,.join .u,footer>p");
+heads.forEach(type);copy.forEach(e=>e.classList.add("fd"));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("seen");io.unobserve(e.target)}}),{threshold:.2});
+[...heads,...copy].forEach(e=>io.observe(e))}

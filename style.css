@@ -141,3 +141,17 @@ html{scrollbar-gutter:stable}
 .more{display:table;margin:40px auto 0}
 /* section heights follow the layout; only the hero and sideways panels fill the screen */
 @media(min-width:801px){.tale{min-height:clamp(520px,44vw,760px)}.look{height:clamp(560px,52vw,860px);min-height:0}.vid.low{height:clamp(460px,44vw,720px);min-height:0}.bento{grid-template-rows:repeat(2,clamp(260px,23vw,420px));min-height:0}}
+
+/* text reveal */
+.wd{display:inline-block;white-space:nowrap}.tw i{font-style:inherit;opacity:0;transition:opacity .05s linear}.tw.seen i{opacity:1}
+.fd{opacity:0;translate:0 22px;transition:opacity .9s ease .25s,translate .9s cubic-bezier(.2,.7,.2,1) .25s}.fd.seen{opacity:1;translate:0 0}
+/* button motion */
+.btn:hover{background:transparent;color:inherit}.fx .rl{display:inline-block;overflow:hidden;height:1.5em;line-height:1.5em;vertical-align:middle}.fx .rl>span{display:block;white-space:nowrap;text-shadow:0 1.5em currentColor;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.fx:hover .rl>span,.fx:focus-visible .rl>span{transform:translateY(-1.5em)}.fx:after{content:"✦";display:inline-block;width:0;opacity:0;scale:0;rotate:-180deg;transition:.45s cubic-bezier(.3,1.6,.5,1)}.fx:hover:after,.fx:focus-visible:after{width:1.2em;margin-left:6px;opacity:1;scale:1;rotate:0deg}
+.btn,.fp .pill,#fb{transition:border-radius .45s,letter-spacing .45s}.btn:hover,#fb:hover,.fp .pill:hover{border-radius:4px 22px;letter-spacing:.04em}.fp .pill:hover:not(.dark){background:#fff}
+/* drawer close buttons */
+#qv>.x,#filter>.x,#find>.x{position:fixed;top:16px;right:16px;z-index:5;width:44px;height:44px;padding:0;margin:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--iv);color:var(--wi);font-size:14px;box-shadow:0 2px 12px #0002;transition:rotate .4s}#qv>.x:hover,#filter>.x:hover,#find>.x:hover{rotate:90deg}
+/* marquee sits above the footer */
+.wave{background:linear-gradient(var(--iv) 50%,var(--cr) 50%)}footer{padding-top:48px}
+/* filter tabs: wrap on small screens so every tab stays visible */
+@media(max-width:800px){#shop>.f{flex-wrap:wrap;overflow:visible;justify-content:center;gap:8px}#shop>.f button{flex:none;padding:7px 14px;font-size:13px}.sub #shop>.f{justify-content:flex-start}}
