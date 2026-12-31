@@ -151,3 +151,17 @@ const PRODUCTS = [
     demoImages: ["https://images.unsplash.com/photo-1608613381851-6a058de0dc11?auto=format&fit=crop&w=900&h=1200&q=75","https://images.unsplash.com/photo-1608613381851-6a058de0dc11?auto=format&fit=crop&w=900&h=1200&q=75&crop=focalpoint&fp-z=1.7"]     // shown until your own photos are in /assets
   }
 ];
+
+/* Homepage spotlight: choose a product id. Add assets/Spotlight1.jpg to Spotlight6.jpg */
+const SPOTLIGHT = {
+  id: "JY-02",
+  images: [1,2,3,4,5,6].map(n => `assets/Spotlight${n}.jpg`),
+  demoImages: [
+    "https://monaco-bliss.myshopify.com/cdn/shop/files/05-_arrings-hover.jpg?v=1692266353&width=900",
+    "https://monaco-bliss.myshopify.com/cdn/shop/files/06-_arrings-hover.jpg?v=1692266626&width=900",
+    "https://jewelry-preset.myshopify.com/cdn/shop/files/OrbitRitualYellowGold01_v01.jpg?v=1779269127&width=900",
+    "https://images.unsplash.com/photo-1652766540048-de0a878a3266?auto=format&fit=crop&w=900&h=900&q=75",
+    "https://images.unsplash.com/photo-1616121341778-0dd435d03d23?auto=format&fit=crop&w=900&h=900&q=75",
+    "https://images.unsplash.com/photo-1475179593777-bd12fd56b85d?auto=format&fit=crop&w=900&h=900&q=75"
+  ]
+};

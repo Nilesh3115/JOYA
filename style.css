@@ -154,3 +154,23 @@ html{scrollbar-gutter:stable}
 .wave{background:linear-gradient(var(--iv) 50%,var(--cr) 50%)}footer{padding-top:48px}
 /* filter tabs: wrap on small screens so every tab stays visible */
 @media(max-width:800px){#shop>.f{flex-wrap:wrap;overflow:visible;justify-content:center;gap:8px}#shop>.f button{flex:none;padding:7px 14px;font-size:13px}.sub #shop>.f{justify-content:flex-start}}
+
+/* marquee right after the hero */
+.wave{background:linear-gradient(var(--wi) 50%,var(--iv) 50%)}footer{padding-top:clamp(64px,9vw,130px)}
+/* category highlight */
+.cats{text-align:center;padding-top:40px;padding-bottom:70px}#cr{display:flex;justify-content:center;gap:clamp(10px,2vw,28px);margin-top:36px}#cr a{flex:1;max-width:300px;min-width:0}#cr span{display:block;aspect-ratio:3/4;overflow:hidden;border-radius:300px 300px 16px 16px;background:var(--cr)}#cr img{transition:scale .8s}#cr a:hover img{scale:1.07}#cr b{display:block;font:400 clamp(22px,2.4vw,32px) var(--s);margin-top:12px}#cr small{color:#776a60}
+/* spotlight */
+.spot{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(20px,4vw,70px);align-items:start;background:#fff;padding:clamp(16px,3vw,48px)}.spg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.spg figure{aspect-ratio:4/5;overflow:hidden;background:var(--cr)}
+.spd{position:sticky;top:96px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}.spd h2{font-size:clamp(38px,4vw,64px)}.spd h3{font:500 22px 'DM Sans'}.spd .cta{align-self:stretch;margin:8px 0 0}
+.sw{display:flex;align-items:center;gap:10px}.sw button{width:30px;height:30px;border-radius:50%;background:#d2a022;border:3px solid #fff;box-shadow:0 0 0 1px #ccc}.sw button+button{background:#cfcfcf}.sw [aria-pressed=true]{box-shadow:0 0 0 1.5px var(--ch)}
+/* scrapbook gallery */
+.scrap{text-align:center;overflow:hidden;padding-inline:0;background:var(--iv)}.scrap>p{padding:0 16px}.pins{margin:40px 0}.pins>div{display:flex;justify-content:center;gap:26px;padding:16px 0;transition:translate .2s linear}
+.pins a{flex:none;width:clamp(190px,19vw,320px);background:#fff;padding:10px 10px 6px;box-shadow:0 10px 26px #4a172d1f;rotate:-3deg;transition:rotate .4s,scale .4s}.pins a:nth-child(even){rotate:2.5deg;margin-top:22px}.pins a:hover,.pins a:focus-visible{rotate:0deg;scale:1.05;z-index:2}.pins img{aspect-ratio:1;height:auto}.pins span{display:block;font:24px Caveat,cursive;color:var(--wi);padding-top:4px}
+@media(max-width:800px){.spot{grid-template-columns:1fr}.spd{position:static}.spg{gap:6px}#cr{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory}#cr a{flex:0 0 44%;scroll-snap-align:start}.pins>div{gap:16px}}
+
+/* marquee sits on the same background as the section below */
+.wave{background:var(--iv)}
+/* page transition */
+#curtain{display:none;position:fixed;inset:0;z-index:80;background:var(--iv);place-items:center;pointer-events:none}#curtain img{width:160px;height:auto}
+html.arrive #curtain{display:grid;animation:lift .7s .2s cubic-bezier(.76,0,.24,1) both}html.leave #curtain{display:grid;pointer-events:auto;animation:cover .55s cubic-bezier(.76,0,.24,1) both}
+@keyframes lift{from{clip-path:inset(0)}to{clip-path:inset(0 0 100%)}}@keyframes cover{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
